@@ -1,6 +1,6 @@
 <!-- Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=200&section=header&text=Hariprasath%20Chandrasekaran&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=B.Tech%20AI%20%26%20Data%20Science%20%7C%20AI%20%26%20Data%20Engineering&descAlignY=60&descSize=17" alt="Hariprasath Chandrasekaran" />
+  <img src="assets/profile-banner.svg" alt="Hariprasath Chandrasekaran" />
 </p>
 
 <p align="center">
