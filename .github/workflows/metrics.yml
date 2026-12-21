@@ -1,28 +1,70 @@
 name: GitHub Metrics
+
 on:
-  # Schedule daily updates
-  schedule: [{cron: "0 0 * * *"}]
-  # Run workflow manually
+  # Schedule daily updates at 00:00 UTC (05:30 IST)
+  schedule:
+    - cron: "0 0 * * *"
+  # Allow manual runs from the Actions tab
   workflow_dispatch:
-  # Run workflow when pushing on master/main
-  push: {branches: ["main"]}
+  # Run when this workflow file changes on main (avoid unnecessary runs on README edits)
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/metrics.yml"
+
+concurrency:
+  group: github-metrics-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      # lowlighter/metrics uses GitHub's GraphQL API, which requires a
+      # classic Personal Access Token (ghp_...) stored in secret METRICS_TOKEN.
+      # Fine-grained PATs (github_pat_...) are not supported by lowlighter/metrics.
+      # Minimum scopes for public metrics: read:user
+      # Optional scopes: repo (private contributions), read:org (org activity)
+      - name: Validate METRICS_TOKEN format
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          if [ -z "$METRICS_TOKEN" ]; then
+            echo "::error::Repository secret METRICS_TOKEN is missing or empty. Create a classic Personal Access Token (ghp_...) with read:user scope and save it as METRICS_TOKEN."
+            exit 1
+          fi
+          case "$METRICS_TOKEN" in
+            github_pat_*)
+              echo "::error::METRICS_TOKEN appears to be a fine-grained PAT (github_pat_*), which is unsupported by lowlighter/metrics GraphQL API authentication. Replace it with a classic Personal Access Token (ghp_...) with read:user scope."
+              exit 1
+              ;;
+          esac
+
+      - name: Generate Contribution Calendar SVG
+        uses: lowlighter/metrics@latest
         with:
-          # Your GitHub token
-          # Must be saved as a repository secret named METRICS_TOKEN
           token: ${{ secrets.METRICS_TOKEN }}
-          
-          # Only output the calendar plugin
           base: ""
           plugin_calendar: yes
           plugin_calendar_limit: 1
-          
-          # Customization
           filename: github-metrics-calendar.svg
+          config_timezone: Asia/Kolkata
+
+      - name: Generate Recent Activity SVG
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          base: ""
+          plugin_activity: yes
+          plugin_activity_limit: 5
+          plugin_activity_load: 300
+          plugin_activity_days: 30
+          plugin_activity_visibility: public
+          plugin_activity_timestamps: yes
+          plugin_activity_filter: push, issue, pr, review, star, create, release
+          filename: github-metrics-activity.svg
           config_timezone: Asia/Kolkata
