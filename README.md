@@ -68,14 +68,6 @@ I learn best by shipping end-to-end systems, from data pipelines and backend API
 
 ---
 
-## Contribution Calendar
-
-<p align="center">
-  <img src="./github-metrics-calendar.svg" alt="Contribution Calendar for Hariprasath1x" />
-</p>
-
----
-
 ## Connect With Me
 
 <p align="center">
