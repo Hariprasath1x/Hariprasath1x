@@ -63,11 +63,6 @@ I learn best by shipping end-to-end systems, from data pipelines and backend API
 ## GitHub Statistics
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Hariprasath1x&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats for Hariprasath1x" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Hariprasath1x&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages for Hariprasath1x" />
-</p>
-
-<p align="center">
   <img src="https://streak-stats.demolab.com?user=Hariprasath1x&theme=tokyonight&hide_border=true" alt="GitHub Streak for Hariprasath1x" />
 </p>
 
@@ -77,14 +72,6 @@ I learn best by shipping end-to-end systems, from data pipelines and backend API
 
 <p align="center">
   <img src="./github-metrics-calendar.svg" alt="Contribution Calendar for Hariprasath1x" />
-</p>
-
----
-
-## Recent Activity
-
-<p align="center">
-  <img src="./github-metrics-activity.svg" alt="Recent GitHub Activity for Hariprasath1x" />
 </p>
 
 ---
